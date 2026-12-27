@@ -1,0 +1,40 @@
+name: CoachCardio
+options: { bundleIdPrefix: fr.fga, deploymentTarget: { iOS: "17.0", watchOS: "10.0" } }
+settings: { SWIFT_VERSION: "5.0", MARKETING_VERSION: "0.1", CURRENT_PROJECT_VERSION: "1" }
+targets:
+  Coach:
+    type: application
+    platform: iOS
+    sources: [Commun, iPhone]
+    dependencies: [{ target: CoachMontre }]
+    settings: { PRODUCT_BUNDLE_IDENTIFIER: fr.fga.coachcardio, TARGETED_DEVICE_FAMILY: "1" }
+    info:
+      path: iPhone/Info.plist
+      properties:
+        CFBundleDisplayName: Coach
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSHealthShareUsageDescription: Le coach lit ton pouls pour régler l'effort et les pauses.
+        NSHealthUpdateUsageDescription: Le coach enregistre ta séance dans Santé.
+    entitlements: { path: iPhone/Coach.entitlements, properties: { com.apple.developer.healthkit: true } }
+  CoachMontre:
+    type: application
+    platform: watchOS
+    sources: [Montre]
+    settings: { PRODUCT_BUNDLE_IDENTIFIER: fr.fga.coachcardio.watchkitapp, SKIP_INSTALL: "YES" }
+    info:
+      path: Montre/Info.plist
+      properties:
+        CFBundleDisplayName: Coach
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: fr.fga.coachcardio
+        WKBackgroundModes: [workout-processing]
+        NSHealthShareUsageDescription: Le coach lit ton pouls pendant la séance.
+        NSHealthUpdateUsageDescription: Le coach enregistre ta séance dans Santé.
+    entitlements: { path: Montre/CoachMontre.entitlements, properties: { com.apple.developer.healthkit: true } }
+schemes:
+  Coach: { build: { targets: { Coach: all, CoachMontre: all } } }

@@ -3,7 +3,12 @@ import SwiftUI
 
 @main struct CoachApp: App {
     @StateObject private var coach = Coach()
-    var body: some Scene { WindowGroup { Racine().environmentObject(coach) } }
+    var body: some Scene { WindowGroup {
+        Racine().environmentObject(coach)
+            #if targetEnvironment(simulator)
+            .onAppear { if CommandLine.arguments.contains("-essai") { coach.demarrer(tours: 1, zones: Zones(age: 45, repos: 65, traitementCardiaque: false)) } }
+            #endif
+    } }
 }
 let piste = Color(red: 0.73, green: 0.23, blue: 0.12)
 

@@ -8,7 +8,7 @@ Coach vocal pour iPhone, piloté par le pouls de l'Apple Watch. Aucun abonnement
 - `Essais/` : quatre séances simulées (normale, pouls trop haut, signal perdu, sans pouls).
 - `.github/workflows/compiler.yml` : compilation gratuite sur un Mac de GitHub (dépôt public). Le fichier `CoachCardio.ipa` apparaît dans l'onglet Actions.
 
-État : code relu et syntaxe contrôlée, **jamais compilé ni essayé sur appareil**.
+État : code relu et syntaxe contrôlée, compilé par GitHub, **jamais essayé sur un vrai iPhone ni une vraie montre**.
 
 Avec un Mac : `brew install xcodegen`, `xcodegen generate`, ouvrir le projet dans Xcode, choisir son équipe personnelle pour les deux cibles (et changer `fr.fga.coachcardio` partout si l'identifiant est déjà pris), brancher l'iPhone, Exécuter. Avec un compte Apple gratuit, réinstaller tous les 7 jours.
 

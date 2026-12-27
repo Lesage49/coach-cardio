@@ -1,5 +1,8 @@
 name: Apercu
-on: [push, workflow_dispatch]
+on:
+  push: { branches: [main, v0] }
+  workflow_dispatch:
+permissions: { contents: write }
 jobs:
   simulateur:
     runs-on: macos-26
@@ -19,3 +22,8 @@ jobs:
           xcrun simctl spawn $UDID launchctl list | grep coachcardio
       - uses: actions/upload-artifact@v4
         with: { name: vues, path: vues }
+      - name: Ranger les vues dans la branche vues
+        run: |
+          cd vues && for f in *.png; do sips -Z 1000 $f >/dev/null; done
+          git init -q -b vues && git add . && git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Captures du simulateur"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} vues

@@ -16,5 +16,13 @@ jobs:
           codesign -f -s - --entitlements Montre/CoachMontre.entitlements Payload/Coach.app/Watch/CoachMontre.app
           codesign -f -s - --entitlements iPhone/Coach.entitlements Payload/Coach.app
           zip -qry CoachCardio.ipa Payload
+      - name: Controle du fichier
+        run: |
+          unzip -l CoachCardio.ipa | tail -1
+          for a in Payload/Coach.app Payload/Coach.app/Watch/CoachMontre.app; do
+            echo "CTRL $a"; plutil -p $a/Info.plist | grep -E 'CFBundleIdentifier|MinimumOSVersion|WKCompanion|workout-processing|NSHealthShare' | sed 's/^/CTRL /'
+            codesign -d --entitlements - $a 2>&1 | grep -i healthkit | sed 's/^/CTRL /'
+            lipo -archs $a/$(basename $a .app) | sed 's/^/CTRL archs /'; codesign -v $a && echo "CTRL signature locale valide"
+          done
       - uses: actions/upload-artifact@v4
         with: { name: CoachCardio, path: CoachCardio.ipa }
